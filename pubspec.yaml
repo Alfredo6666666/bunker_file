@@ -1,0 +1,79 @@
+name: bunker_file
+description: "BunkerFile - Explorador de archivos seguro con bóveda privada cifrada"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Autenticación biométrica
+  local_auth: ^2.3.0
+
+  # Gestión de permisos
+  permission_handler: ^11.3.1
+
+  # Rutas y directorios
+  path_provider: ^2.1.4
+  path: ^1.9.0
+
+  # Abrir archivos con apps externas
+  open_file: ^3.3.2
+
+  # Almacenamiento seguro para contraseñas y claves
+  flutter_secure_storage: ^9.2.2
+
+  # Cifrado AES
+  encrypt: ^5.0.3
+
+  # Manejo de estado
+  provider: ^6.1.2
+
+  # Compartir archivos
+  share_plus: ^10.0.2
+
+  # Tipos MIME
+  mime: ^1.0.6
+
+  # Internacionalización y formato de fechas
+  intl: ^0.20.1
+
+  # Criptografía (PBKDF2)
+  pointycastle: ^3.9.1
+
+  # Iconos adicionales
+  cupertino_icons: ^1.0.8
+
+  # Módulos de herramientas
+  archive: ^3.6.1 # Para comprimir y descomprimir ZIP
+  image: ^4.2.0 # Para convertir JPG/PNG/WEBP
+  fl_chart: ^0.69.0 # Para las gráficas de estadísticas
+  shared_preferences: ^2.3.3 # Para persistencia de configuración
+  just_audio: ^0.9.40 # Para reproducir archivos de audio nativamente
+  flutter_pdfview: ^1.3.2 # Para visor integrado de PDFs
+
+  # BunkerFile: nuevas dependencias
+  disk_space_2: ^1.0.3 # Espacio real del dispositivo (total/libre/usado)
+  file_picker: ^8.0.0 # Selector de archivos para la bóveda privada
+  crypto: ^3.0.3 # SHA-256 para hash del PIN de autenticación
+  video_player: ^2.9.2 # Reproductor interno de videos
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+
+flutter_launcher_icons:
+  android: "ic_launcher"
+  ios: false
+  image_path: "assets/images/bunker_logo.png"
+  min_sdk_android: 21

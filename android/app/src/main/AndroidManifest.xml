@@ -1,0 +1,107 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- ════════════════════════════════════════════════════════════════
+         Permisos de almacenamiento
+         ════════════════════════════════════════════════════════════════ -->
+
+    <!-- Android 9 y anteriores: lectura/escritura del almacenamiento externo -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+
+    <!-- Android 11+ (SDK 30+): acceso completo al almacenamiento externo -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+
+    <!-- Android 13+ (SDK 33+): permisos individuales de media -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+
+    <!-- Android 14+ (SDK 34+): acceso parcial a media -->
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+
+    <!-- ════════════════════════════════════════════════════════════════
+         Permisos de autenticación biométrica
+         ════════════════════════════════════════════════════════════════ -->
+
+    <!-- Autenticación biométrica moderna (Android 9+) -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <!-- Huella dactilar (legacy, Android < 9) -->
+    <uses-permission android:name="android.permission.USE_FINGERPRINT" />
+
+    <!-- ════════════════════════════════════════════════════════════════
+         Permisos adicionales
+         ════════════════════════════════════════════════════════════════ -->
+
+    <!-- Necesario para abrir archivos con apps externas via FileProvider -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Funcionalidades opcionales de hardware biométrico -->
+    <uses-feature
+        android:name="android.hardware.fingerprint"
+        android:required="false" />
+
+    <application
+        android:label="BunkerFile"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher"
+        android:requestLegacyExternalStorage="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <!-- Tema de la app mientras Flutter se inicializa -->
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+
+        <!-- FileProvider para compartir archivos con otras apps -->
+        <!-- Necesario para el funcionamiento de share_plus y open_file -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- Requerido por Flutter tool -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+
+    <!-- Queries necesarias para abrir archivos con apps externas -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+        <!-- Para abrir archivos con apps compatibles -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="content" />
+        </intent>
+        <!-- Para compartir archivos -->
+        <intent>
+            <action android:name="android.intent.action.SEND" />
+        </intent>
+    </queries>
+</manifest>

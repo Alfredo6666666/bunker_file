@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Configuración de rutas de FileProvider para compartir archivos
+     con otras aplicaciones de Android de forma segura. -->
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Almacenamiento externo (tarjeta SD y almacenamiento interno) -->
+    <external-path
+        name="external_files"
+        path="." />
+
+    <!-- Almacenamiento interno de la app -->
+    <files-path
+        name="internal_files"
+        path="." />
+
+    <!-- Directorio de caché de la app -->
+    <cache-path
+        name="cache_files"
+        path="." />
+
+    <!-- Directorio externo de caché -->
+    <external-cache-path
+        name="external_cache"
+        path="." />
+
+    <!-- Directorios externos de la app -->
+    <external-files-path
+        name="external_app_files"
+        path="." />
+</paths>
